@@ -93,6 +93,7 @@ In the design, I referenced the Noted design specification from the Figma commun
 ## Usage
 
 To keep things as simple as possible, I used a CDN to import Vue, so there's no need to install anything - just download and open the html file to use it.
+Open `index.html` for the English version, or `index-zh.html` for the Chinese version.
 
 If you host it yourself, you can also customize the personal information displayed on the page. To avoid interference with the experience, I've commented this out by default. If you need it, just uncomment and modify the information to your own.
 
