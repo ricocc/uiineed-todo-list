@@ -19,9 +19,9 @@ $breakpoints: ('xs': 'only screen and  (max-width: 350px)',
 :root {
     --body-bg: #e8f6ff;
     --border-radius: 12px;
-    --border: 2px solid #33322E;
-    --box-shadow: 4px 4px 0px #33322E;
-    --box-shadow-reverse: -4px 4px 0px #33322E;
+    --border: 2px solid var(--black);
+    --box-shadow: 4px 4px 0px var(--black);
+    --box-shadow-reverse: -4px 4px 0px var(--black);
     --padding: 20px 24px;
     --btn-padding: 12px 24px;
     --btn-small-padding: 10px 20px;
@@ -46,6 +46,10 @@ $breakpoints: ('xs': 'only screen and  (max-width: 350px)',
     --completed: #8CD4CB;
     --deleted: #F6A89E;
     --black: #33322E;
+    --bg-surface: #fff;
+    --highlight: #f8d966;
+    --font-color-light: #606060;
+    --body-fade: 234, 246, 252;
 
     @include respond-to('md') {
         --font-size-base: 16px;
@@ -74,7 +78,7 @@ html {
         display: none;
 
     }
-    background: #fff;
+    background: var(--bg-surface);
     font-size: 16px;
     background: var(--body-bg);
     font-size: var(--font-size-base);
@@ -132,7 +136,7 @@ input {
     padding: var(--btn-small-padding);
     display: inline-block;
     cursor: pointer;
-    background: #fff;
+    background: var(--bg-surface);
 }
 
 button:focus,
@@ -224,7 +228,7 @@ h1 {
 
 .todo-list-box {
     position: relative;
-    background: #fff;
+    background: var(--bg-surface);
     box-shadow: var(--box-shadow);
     border: var(--border);
     border-radius: var(--border-radius);
@@ -400,9 +404,9 @@ h1 {
         margin: 0 auto;
         z-index: 99;
         padding: 40px 0px 20px;
-        background-image: -moz-linear-gradient( 90deg, rgba(234, 246, 252,1) 0%, rgba(234, 246, 252,0) 100%);
-        background-image: -webkit-linear-gradient( 90deg, rgba(234, 246, 252,1) 0%, rgba(234, 246, 252,0) 100%);
-        background-image: -ms-linear-gradient( 90deg, rgba(234, 246, 252,1) 0%, rgba(234, 246, 252,0) 100%);
+        background-image: -moz-linear-gradient( 90deg, rgba(var(--body-fade), 1) 0%, rgba(var(--body-fade), 0) 100%);
+        background-image: -webkit-linear-gradient( 90deg, rgba(var(--body-fade), 1) 0%, rgba(var(--body-fade), 0) 100%);
+        background-image: -ms-linear-gradient( 90deg, rgba(var(--body-fade), 1) 0%, rgba(var(--body-fade), 0) 100%);
     }
 }
 
@@ -420,7 +424,7 @@ h1 {
     top: 15%;
     left:8%;
     font-size: 16px;
-    color: #606060;
+    color: var(--font-color-light);
     line-height: 1.6;
     letter-spacing: .24px;
     @include respond-to('md') {
@@ -539,7 +543,7 @@ h1 {
     cursor: pointer;
     border: var(--border);
     transition: all 0.2s;
-    background: #fff;
+    background: var(--bg-surface);
 }
 
 .todo-btn:hover {
@@ -568,7 +572,7 @@ h1 {
 }
 
 .btn-delete {
-    background: #fff;
+    background: var(--bg-surface);
     right: 12px;
     top: 16px;
     height: 30px;
@@ -627,7 +631,7 @@ h1 {
 }
 
 .btn-restore {
-    background: #fff;
+    background: var(--bg-surface);
     right: 12px;
     top: 16px;
     height: 30px;
@@ -745,7 +749,7 @@ h1 {
     box-shadow: var(--box-shadow);
     border:2px solid var(--black);
     padding:24px;
-    background-color: #fff;
+    background-color: var(--bg-surface);
     width: 220px;
     .author{
         font-size: 16px;
@@ -760,7 +764,7 @@ h1 {
             font-size: 15px;
             font-style: normal;
             line-height: 1.4;
-            color: #606060;
+            color: var(--font-color-light);
         }
         img{
             margin-right: 8px;
@@ -824,7 +828,7 @@ img.zanshan-qr{
     position: relative;
     display: inline-block;
     margin-left:4px;
-    color:#606060;
+    color:var(--font-color-light);
     text-decoration: none;
     font-size: 12px;
     display:inline-block;
@@ -833,7 +837,7 @@ img.zanshan-qr{
 .language a{
     position: relative;
     font-size: 14px;
-    color:#606060;
+    color:var(--font-color-light);
     text-decoration: none;
     display:inline-block;
     padding:4px;
@@ -841,7 +845,7 @@ img.zanshan-qr{
 }
 .language a.active{
     font-size: 16px;
-    color: #33322E;
+    color: var(--font-color);
     font-weight: 600;
 }
 
@@ -880,7 +884,7 @@ img.zanshan-qr{
     width: 100%;
     font-size: 14px;
     letter-spacing: 0.36px;
-    color: #606060;
+    color: var(--font-color-light);
 }
 a.inspiration:focus{
     -webkit-user-modify:unset;
@@ -905,7 +909,7 @@ a.inspiration:focus{
     align-items: flex-start;
     flex-direction: column;
     border:var(--border);
-    background: #fff;
+    background: var(--bg-surface);
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     text-align: center;
@@ -926,10 +930,10 @@ a.inspiration:focus{
 
 
 .action-download:hover, .action-download.selected {
-    background: #f8d966;
+    background: var(--highlight);
 }
 .action-import:hover, .action-import.selected {
-    background: #f8d966;
+    background: var(--highlight);
 }
 @media only screen and (max-width: 768px){
   .todo-list {
@@ -1176,8 +1180,8 @@ span.shortcut-name{
     display:block;
     width: 26px;
     height:30px;
-    background:#d0f4f0;
-    border:3px solid #33322E;
+    background:var(--bg-completed);
+    border:3px solid var(--black);
     border-radius: 15px;
     border-top-left-radius: 2px;
     border-top-right-radius: 2px;
@@ -1200,8 +1204,8 @@ span.shortcut-name{
     width:26px;
     height:26px;
     border-radius:50%;
-    background:#f8d966;
-    border:3px solid #33322E;
+    background:var(--highlight);
+    border:3px solid var(--black);
   }
 
   .pendulum .motion{
@@ -1430,4 +1434,45 @@ span.shortcut-name{
         -webkit-transform: scale3d(0.3, 0.3, 0.3);
         transform: scale3d(0.3, 0.3, 0.3)
     }
+}
+
+/* Dark mode */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --body-bg: #1b1e24;
+    --body-fade: 27, 30, 36;
+    --font-color: #f0ebdf;
+    --font-color-light: #b5b0a5;
+    --placeholder: rgba(240, 235, 223, 0.6);
+    --font-color-complete: rgba(240, 235, 223, 0.6);
+    --bg-surface: #25282f;
+    --bg-normal: #34322c;
+    --bg-submit: #7a3f5b;
+    --bg-completed: #24403d;
+    --bg-deleted: #3a3a3c;
+    --normal: #75591f;
+    --completed: #2c6a63;
+    --deleted: #8a4238;
+    --highlight: #75601a;
+    --black: #a8a294;
+}
+
+[data-theme="dark"] .todo-btn img,
+[data-theme="dark"] .ic-social {
+    filter: invert(1);
+}
+
+[data-theme="dark"] .tips {
+    color: #ff8a80 !important;
+}
+
+.theme-toggle {
+    font-size: 16px;
+    padding: 4px;
+    margin-left: 4px;
+    cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--font-color);
 }

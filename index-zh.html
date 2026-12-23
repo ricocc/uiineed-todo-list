@@ -13,6 +13,11 @@
     <link href="public/css/normalize.css" rel="stylesheet" media="screen">
     <link href="public/css/style.min.css" rel="stylesheet" media="screen">
     <script>
+        // 首次渲染前设置主题：优先使用已保存的选择，否则跟随系统
+        document.documentElement.dataset.theme = localStorage.getItem('uiineed-todos-theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+    <script>
         // 自动判断语言并切换
         const browserLanguage = navigator.language || navigator.userLanguage;
         const languageCode = browserLanguage.split('-')[0].toLowerCase();
@@ -331,6 +336,7 @@
                     </div>
                 </div>
                 <!-- 根据需要切换中英文作为首页 -->
+                <button type="button" class="theme-toggle" @click="toggleTheme" aria-label="切换深色模式" title="切换深色模式">{{ theme === 'dark' ? '☀️' : '🌙' }}</button>
                 <div class="language switch-language">
                     <a href="index.html" class="en" draggable="false" @click="saveLanguage('en')">En</a>
                     <span>/</span>
@@ -376,6 +382,7 @@
                     isShow: false,
                     shortCut:'开✨',
                     popShow:true,
+                    theme: document.documentElement.dataset.theme,
                     windowWidth: document.documentElement.clientWidth,
                     slogan: this.getSlogan(),
                     isEditing: false,
@@ -419,6 +426,11 @@
                         this.isShow = !this.isShow;
                         return this.shortCut = 'Filter'
                     }
+                },
+                toggleTheme: function() {
+                    this.theme = this.theme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.dataset.theme = this.theme;
+                    localStorage.setItem('uiineed-todos-theme', this.theme);
                 },
                 togglePop: function(){
                     this.popShow = !this.popShow;//取反

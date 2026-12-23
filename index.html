@@ -15,6 +15,11 @@
         <link href="public/css/normalize.css" rel="stylesheet" media="screen">
         <link href="public/css/style.min.css" rel="stylesheet" media="screen">
         <script>
+            // Set the theme before first paint: saved choice, otherwise the system preference
+            document.documentElement.dataset.theme = localStorage.getItem('uiineed-todos-theme')
+                || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        </script>
+        <script>
             // Automatically detect and switch language
             const browserLanguage = navigator.language || navigator.userLanguage;
             const languageCode = browserLanguage.split('-')[0].toLowerCase();
@@ -428,6 +433,7 @@
                     </div> 
 
                 <!-- witch Chinese Or English as homepage as required -->
+                    <button type="button" class="theme-toggle" @click="toggleTheme" aria-label="Toggle dark mode" title="Toggle dark mode">{{ theme === 'dark' ? '☀️' : '🌙' }}</button>
                     <div class="language switch-language">
                         <a href="javascript:void(0)" class="en active" draggable="false">En</a>
                         <span>/</span>
@@ -473,6 +479,7 @@
                         isShow: false,
                         shortCut: 'OPEN✨',
                         popShow: true,
+                        theme: document.documentElement.dataset.theme,
                         windowWidth: document.documentElement.clientWidth,
                         slogan: this.getSlogan(),
                         isEditing: false,
@@ -514,6 +521,11 @@
                             this.isShow = !this.isShow;
                             return this.shortCut = 'Filter';
                         }
+                    },
+                    toggleTheme: function() {
+                        this.theme = this.theme === 'dark' ? 'light' : 'dark';
+                        document.documentElement.dataset.theme = this.theme;
+                        localStorage.setItem('uiineed-todos-theme', this.theme);
                     },
                     togglePop: function() {
                         this.popShow = !this.popShow;
